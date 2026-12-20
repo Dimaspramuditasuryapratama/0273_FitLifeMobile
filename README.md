@@ -1,3 +1,39 @@
+# FitLife Mobile — Aplikasi Kalkulator IMT & Pelacak Target Kalori Harian
+
+Aplikasi mobile Android native berbasis **Kotlin** dan **Jetpack Compose (Material Design 3)** dengan arsitektur **MVVM** yang terhubung ke Backend REST API FitLife.
+
+- **Repositori Backend API:** `https://github.com/Dimaspramuditasuryapratama/0273_API_FitLife.git`
+- **Repositori Mobile:** `https://github.com/Dimaspramuditasuryapratama/0273_FitLifeMobile.git`
+
+---
+
+## 1. Deskripsi Proyek
+
+FitLife membantu pengguna dewasa (18+) mengetahui status berat badan melalui perhitungan **Indeks Massa Tubuh (IMT)**, mengestimasi kebutuhan kalori harian (**BMR/TDEE** dengan rumus Mifflin-St Jeor), mencatat asupan kalori makanan harian secara manual, serta memantau grafik perkembangan berat badan.
+
+---
+
+## 2. Teknologi yang Digunakan
+
+- **Bahasa & UI:** Kotlin, Jetpack Compose, Material Design 3
+- **Arsitektur:** MVVM (Model-View-ViewModel)
+- **Networking:** Retrofit, OkHttp, Gson, Logging Interceptor
+- **Penyimpanan Lokal:** Android Keystore (`EncryptedSharedPreferences` untuk token JWT) & DataStore
+- **Konkurensi:** Kotlin Coroutines & Flow
+- **Minimum SDK:** API 26 (Android 8.0 Oreo)
+
+---
+
+## 3. Struktur Folder (`app/src/main/java/com/example/fitlifemobile`)
+
+com.example.fitlifemobile/
+├── data/
+│   ├── local/        # TokenManager (penyimpanan JWT terenkripsi)
+│   ├── model/        # DTO Request & Response (ApiResponse, AuthModels)
+│   └── remote/       # ApiService & RetrofitClient (interceptor Bearer token)
+├── domain/           # Logika perhitungan & validasi
+└── ui/               # Layar Jetpack Compose & ViewModel
+
 4. Progress Mingguan (Weekly Progress)
 Berikut adalah linimasa pengembangan proyek FitLife Mobile yang direkonstruksi secara riil berdasarkan riwayat git commit:
 
