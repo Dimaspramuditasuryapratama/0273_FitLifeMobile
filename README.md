@@ -25,7 +25,7 @@ FitLife membantu pengguna dewasa (18+) mengetahui status berat badan melalui per
 ---
 
 ## 3. Struktur Folder (`app/src/main/java/com/example/fitlifemobile`)
-
+```text
 com.example.fitlifemobile/
 ├── data/
 │   ├── local/        # TokenManager (penyimpanan JWT terenkripsi)
@@ -33,8 +33,9 @@ com.example.fitlifemobile/
 │   └── remote/       # ApiService & RetrofitClient (interceptor Bearer token)
 ├── domain/           # Logika perhitungan & validasi
 └── ui/               # Layar Jetpack Compose & ViewModel
+```
 
-4. Progress Mingguan (Weekly Progress)
+## 4. Progress Mingguan (Weekly Progress)
 Berikut adalah linimasa pengembangan proyek FitLife Mobile yang direkonstruksi secara riil berdasarkan riwayat git commit:
 
 🗓️ ## 4. Progress Mingguan (Weekly Progress)
@@ -52,7 +53,7 @@ Berikut adalah linimasa pengembangan proyek FitLife Mobile yang direkonstruksi s
 - **Model Data & Kontrak API** (`e08cceb`, `921c820`): Pembuatan DTO request dan response (`ApiResponse`, `RegisterRequest`, `LoginRequest`, `UserDto`, `AuthData`) sesuai format baku SRS, serta pendefinisian endpoint autentikasi (`auth/register`, `auth/login`, `auth/me`) pada `ApiService`.
 - **Konfigurasi HTTP Client** (`a5a7008`): Pembuatan `RetrofitClient` dengan `OkHttpClient`, interceptor otomatis header `Authorization: Bearer <token>`, logging interceptor untuk debug, dan batas waktu koneksi 15 detik.
 
-5. Cara Menjalankan Proyek
+## 5. Cara Menjalankan Proyek
 
 1.Clone repositori:
 git clone [https://github.com/Dimaspramuditasuryapratama/0273_FitLifeMobile.git](https://github.com/Dimaspramuditasuryapratama/0273_FitLifeMobile.git)
