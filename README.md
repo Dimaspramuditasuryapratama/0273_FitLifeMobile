@@ -2,6 +2,9 @@
 
 Aplikasi mobile Android native berbasis **Kotlin** dan **Jetpack Compose (Material Design 3)** dengan arsitektur **MVVM** yang terhubung ke Backend REST API FitLife.
 
+- **Nama:** Dimas Pramudita Surya Pratama
+- **NIM:** 20240140273
+- **Mata Kuliah:** Pengembangan Aplikasi Mobile (Semester 5)
 - **Repositori Backend API:** `https://github.com/Dimaspramuditasuryapratama/0273_API_FitLife.git`
 - **Repositori Mobile:** `https://github.com/Dimaspramuditasuryapratama/0273_FitLifeMobile.git`
 
@@ -52,6 +55,12 @@ Berikut adalah linimasa pengembangan proyek FitLife Mobile yang direkonstruksi s
 - **Fondasi Penyimpanan Token & Keamanan** (`5b1222a`): Pembuatan `TokenManager` menggunakan `EncryptedSharedPreferences` (Android Keystore) untuk menyimpan token JWT secara aman di perangkat.
 - **Model Data & Kontrak API** (`e08cceb`, `921c820`): Pembuatan DTO request dan response (`ApiResponse`, `RegisterRequest`, `LoginRequest`, `UserDto`, `AuthData`) sesuai format baku SRS, serta pendefinisian endpoint autentikasi (`auth/register`, `auth/login`, `auth/me`) pada `ApiService`.
 - **Konfigurasi HTTP Client** (`a5a7008`): Pembuatan `RetrofitClient` dengan `OkHttpClient`, interceptor otomatis header `Authorization: Bearer <token>`, logging interceptor untuk debug, dan batas waktu koneksi 15 detik.
+
+### 🗓️ Minggu 3 (21 Desember 2026 - 29 Desember 2026)
+
+- **Domain & Validasi (21–22 Des)** (`49f4dce`, `41f22f6`, `74d852a`): Implementasi `FitLifeCalculator.kt` (perhitungan IMT, BMR Mifflin-St Jeor, TDEE, dan target kalori), `InputValidators.kt` (validasi form autentikasi & profil), serta unit test `FitLifeCalculatorTest.kt`.
+- **Autentikasi — Login & Daftar (22 Des)** (`9ddb45a`, `2574ea6`, `d337842`, `998f7c6`): Implementasi `AuthRepository.kt` (login, register, manajemen sesi), `AuthViewModel.kt` + `AuthViewModelFactory`, serta antarmuka `LoginScreen.kt` dan `RegisterScreen.kt` lengkap dengan validasi form, toggle tampil/sembunyi kata sandi, dan *loading state*.
+
 
 ## 5. Cara Menjalankan Proyek
 
