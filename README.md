@@ -66,9 +66,18 @@ Berikut adalah linimasa pengembangan proyek FitLife Mobile yang direkonstruksi s
 
 ## 5. Cara Menjalankan Proyek
 
-1.Clone repositori:
-git clone [https://github.com/Dimaspramuditasuryapratama/0273_FitLifeMobile.git](https://github.com/Dimaspramuditasuryapratama/0273_FitLifeMobile.git)
-2.Buka folder proyek menggunakan Android Studio.
-3.Tunggu Gradle Sync selesai.
-4.Pastikan server Backend API berjalan di http://localhost:3000/api/v1/ (di emulator Android diakses melalui http://10.0.2.2:3000/api/v1/).
-5.Jalankan aplikasi pada emulator atau perangkat Android (minimal Android 8.0 / API 26).
+1. **Clone repositori**
+
+   ```bash
+   git clone https://github.com/Dimaspramuditasuryapratama/0273_FitLifeMobile.git
+   ```
+
+2. **Buka folder proyek** menggunakan Android Studio.
+
+3. **Tunggu Gradle Sync** sampai selesai.
+
+4. **Pastikan server Backend API berjalan** pada alamat berikut:
+   - Lokal: `http://localhost:3000/api/v1/`
+   - Emulator Android: `http://10.0.2.2:3000/api/v1/`
+
+5. **Jalankan aplikasi** pada emulator atau perangkat Android (minimal Android 8.0 / API 26).
