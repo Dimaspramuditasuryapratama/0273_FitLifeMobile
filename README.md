@@ -62,6 +62,7 @@ Berikut adalah linimasa pengembangan proyek FitLife Mobile yang direkonstruksi s
 - **Autentikasi — Login & Daftar (22 Des)** (`9ddb45a`, `2574ea6`, `d337842`, `998f7c6`): Implementasi `AuthRepository.kt` (login, register, manajemen sesi), `AuthViewModel.kt` + `AuthViewModelFactory`, serta antarmuka `LoginScreen.kt` dan `RegisterScreen.kt` lengkap dengan validasi form, toggle tampil/sembunyi kata sandi, dan *loading state*.
 - **Profil & Onboarding (23–24 Des)** (`c6e09eb`, `a086301`, `65130e9`, `8e41a26`, `599b774`): Penambahan `ProfileModels.kt`, endpoint `GET`/`PUT profile` di `ApiService.kt`, `ProfileRepository.kt`, `ProfileViewModel.kt` + factory dengan validasi input, serta antarmuka `OnboardingScreen.kt` untuk pengisian data fisik awal.
 - **Kalkulator IMT & Target Kalori (24 Des)** (`a1503ca`, `4849267`, `51bc468`): Penambahan `SummaryModels.kt`, `CalculatorViewModel.kt`, serta antarmuka `CalculatorScreen.kt` untuk menampilkan hasil perhitungan IMT, kategori, BMR, TDEE, dan target kalori harian.
+- **Catatan Makanan Harian (25 Des)** (`ebbdfcf`, `1030ba6`, `419632a`, `402468a`, `5b9abe4`, `f5557fc`): Penambahan `FoodModels.kt`, endpoint CRUD `food-logs` di `ApiService.kt`, `FoodRepository.kt`, `FoodViewModel.kt` dengan fitur *undo* hapus 5 detik, `FoodFormDialog.kt` (tambah/ubah makanan), serta antarmuka `FoodScreen.kt`.
 
 
 ## 5. Cara Menjalankan Proyek
