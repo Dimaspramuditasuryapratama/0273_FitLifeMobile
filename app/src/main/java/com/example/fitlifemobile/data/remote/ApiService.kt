@@ -9,6 +9,8 @@ import com.example.fitlifemobile.data.model.ProfileDto
 import com.example.fitlifemobile.data.model.ProfileRequest
 import com.example.fitlifemobile.data.model.RegisterRequest
 import com.example.fitlifemobile.data.model.UserDto
+import com.example.fitlifemobile.data.model.WeightLogDto
+import com.example.fitlifemobile.data.model.WeightLogRequest
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -49,4 +51,13 @@ interface ApiService {
 
     @DELETE("food-logs/{id}")
     suspend fun deleteFoodLog(@Path("id") id: Int): Response<ApiResponse<Unit>>
+
+    @GET("weight-logs")
+    suspend fun getWeightLogs(): Response<ApiResponse<List<WeightLogDto>>>
+
+    @POST("weight-logs")
+    suspend fun createWeightLog(@Body request: WeightLogRequest): Response<ApiResponse<WeightLogDto>>
+
+    @DELETE("weight-logs/{id}")
+    suspend fun deleteWeightLog(@Path("id") id: Int): Response<ApiResponse<Unit>>
 }
