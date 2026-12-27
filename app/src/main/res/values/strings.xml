@@ -1,3 +1,8 @@
 <resources>
-    <string name="app_name">FitLifeMobile</string>
+    <string name="app_name">FitLife Mobile</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_food">Makanan</string>
+    <string name="nav_progress">Progres</string>
+    <string name="nav_calculator">Kalkulator</string>
+    <string name="nav_settings">Pengaturan</string>
 </resources>
