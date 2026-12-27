@@ -5,6 +5,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Restaurant
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -29,12 +30,15 @@ import com.example.fitlifemobile.ui.home.DashboardViewModel
 import com.example.fitlifemobile.ui.home.HomeScreen
 import com.example.fitlifemobile.ui.progress.ProgressScreen
 import com.example.fitlifemobile.ui.progress.ProgressViewModel
+import com.example.fitlifemobile.ui.settings.SettingsScreen
+import com.example.fitlifemobile.ui.settings.SettingsViewModel
 
 sealed class FitLifeRoute(val route: String, val label: String, val icon: ImageVector) {
     data object Home : FitLifeRoute("home", "Beranda", Icons.Default.Home)
     data object Food : FitLifeRoute("food", "Makanan", Icons.Default.Restaurant)
     data object Progress : FitLifeRoute("progress", "Progres", Icons.Default.ShowChart)
     data object Calculator : FitLifeRoute("calculator", "Kalkulator", Icons.Default.Calculate)
+    data object Settings : FitLifeRoute("settings", "Pengaturan", Icons.Default.Settings)
 }
 
 @Composable
@@ -42,14 +46,17 @@ fun FitLifeNavGraph(
     dashboardViewModel: DashboardViewModel,
     foodViewModel: FoodViewModel,
     progressViewModel: ProgressViewModel,
-    calculatorViewModel: CalculatorViewModel
+    calculatorViewModel: CalculatorViewModel,
+    settingsViewModel: SettingsViewModel,
+    onLoggedOut: () -> Unit
 ) {
     val navController = rememberNavController()
     val items = listOf(
         FitLifeRoute.Home,
         FitLifeRoute.Food,
         FitLifeRoute.Progress,
-        FitLifeRoute.Calculator
+        FitLifeRoute.Calculator,
+        FitLifeRoute.Settings
     )
 
     Scaffold(
@@ -96,6 +103,12 @@ fun FitLifeNavGraph(
             }
             composable(FitLifeRoute.Calculator.route) {
                 CalculatorScreen(viewModel = calculatorViewModel)
+            }
+            composable(FitLifeRoute.Settings.route) {
+                SettingsScreen(
+                    viewModel = settingsViewModel,
+                    onLoggedOut = onLoggedOut
+                )
             }
         }
     }
