@@ -63,7 +63,10 @@ Berikut adalah linimasa pengembangan proyek FitLife Mobile yang direkonstruksi s
 - **Profil & Onboarding (23–24 Des)** (`c6e09eb`, `a086301`, `65130e9`, `8e41a26`, `599b774`): Penambahan `ProfileModels.kt`, endpoint `GET`/`PUT profile` di `ApiService.kt`, `ProfileRepository.kt`, `ProfileViewModel.kt` + factory dengan validasi input, serta antarmuka `OnboardingScreen.kt` untuk pengisian data fisik awal.
 - **Kalkulator IMT & Target Kalori (24 Des)** (`a1503ca`, `4849267`, `51bc468`): Penambahan `SummaryModels.kt`, `CalculatorViewModel.kt`, serta antarmuka `CalculatorScreen.kt` untuk menampilkan hasil perhitungan IMT, kategori, BMR, TDEE, dan target kalori harian.
 - **Catatan Makanan Harian (25 Des)** (`ebbdfcf`, `1030ba6`, `419632a`, `402468a`, `5b9abe4`, `f5557fc`): Penambahan `FoodModels.kt`, endpoint CRUD `food-logs` di `ApiService.kt`, `FoodRepository.kt`, `FoodViewModel.kt` dengan fitur *undo* hapus 5 detik, `FoodFormDialog.kt` (tambah/ubah makanan), serta antarmuka `FoodScreen.kt`.
-
+- **Berat Badan & Grafik (26–27 Des)** (`fee0f70`, `1d9bff5`, `afbdf6d`, `bb21658`, `a13b142`, `d48ef5f`): Penambahan `WeightModels.kt`, endpoint `weight-logs` di `ApiService.kt`, `WeightRepository.kt`, `ProgressViewModel.kt` + factory, komponen grafik garis Compose `Canvas` (`WeightChart.kt`), serta antarmuka `ProgressScreen.kt` lengkap dengan dialog catat berat badan.
+- **Beranda & Navigasi Utama (27 Des)** (`6812313`, `87a5148`, `316a5af`, `46bc708`): Penambahan `DashboardModels.kt`, `DashboardViewModel.kt` + factory (agregasi profil, kalori harian, dan berat terakhir), antarmuka `HomeScreen.kt` dengan *progress bar* kalori, serta `FitLifeNavGraph.kt` dengan *bottom navigation bar*.
+- **Pengaturan & Preferensi (28 Des)** (`fe7fcee`, `814e95a`, `51fa47c`, `043ad90`): Penambahan `ThemeManager.kt` berbasis `DataStore` untuk preferensi mode gelap, `SettingsViewModel.kt` + factory, antarmuka `SettingsScreen.kt` (switch mode gelap & dialog konfirmasi keluar), serta integrasi tab ke-5 **Pengaturan** ke `FitLifeNavGraph.kt`.
+- **Finalisasi & Lokalisasi (29 Des)** (`e501a7b`): Penyesuaian label navigasi dan string aplikasi ke Bahasa Indonesia pada `res/values/strings.xml` serta pembaruan akhir dokumentasi `README.md`.
 
 ## 5. Cara Menjalankan Proyek
 
