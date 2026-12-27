@@ -11,7 +11,7 @@ import java.util.concurrent.TimeUnit
 object RetrofitClient {
 
     // Untuk emulator Android Studio (Pixel 3a XL) -> arahkan ke localhost:3000 laptop
-    private const val BASE_URL = "http://10.0.2.2:3000/api/v1/"
+    private const val BASE_URL = "http://localhost:3000/api/"
 
     fun create(tokenManager: TokenManager): ApiService {
         val loggingInterceptor = HttpLoggingInterceptor().apply {
