@@ -59,6 +59,17 @@ fun FitLifeNavGraph(
         FitLifeRoute.Settings
     )
 
+    // Helper agar Bottom Bar dan tombol pintasan di Beranda pakai perilaku navigasi yang sama
+    fun navigateToTab(route: String) {
+        navController.navigate(route) {
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
     Scaffold(
         bottomBar = {
             NavigationBar {
@@ -69,15 +80,7 @@ fun FitLifeNavGraph(
                         icon = { Icon(screen.icon, contentDescription = screen.label) },
                         label = { Text(screen.label) },
                         selected = currentDestination?.hierarchy?.any { it.route == screen.route } == true,
-                        onClick = {
-                            navController.navigate(screen.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        }
+                        onClick = { navigateToTab(screen.route) }
                     )
                 }
             }
@@ -91,8 +94,8 @@ fun FitLifeNavGraph(
             composable(FitLifeRoute.Home.route) {
                 HomeScreen(
                     viewModel = dashboardViewModel,
-                    onNavigateToFood = { navController.navigate(FitLifeRoute.Food.route) },
-                    onNavigateToCalculator = { navController.navigate(FitLifeRoute.Calculator.route) }
+                    onNavigateToFood = { navigateToTab(FitLifeRoute.Food.route) },
+                    onNavigateToCalculator = { navigateToTab(FitLifeRoute.Calculator.route) }
                 )
             }
             composable(FitLifeRoute.Food.route) {

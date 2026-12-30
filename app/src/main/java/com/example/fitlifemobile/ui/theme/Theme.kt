@@ -1,6 +1,5 @@
 package com.example.fitlifemobile.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -9,35 +8,52 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = FitTealLight,
+    onPrimary = Color(0xFF003733),
+    primaryContainer = Color(0xFF0D4F49),
+    onPrimaryContainer = FitTealContainer,
+    secondary = Color(0xFF80CBC4),
+    onSecondary = Color(0xFF003733),
+    background = FitDarkBackground,
+    onBackground = FitDarkTextPrimary,
+    surface = FitDarkSurface,
+    onSurface = FitDarkTextPrimary,
+    surfaceVariant = FitDarkSurfaceVariant,
+    onSurfaceVariant = FitDarkTextSecondary,
+    error = Color(0xFFFF8A98),
+    onError = Color(0xFF4A000E),
+    outline = Color(0xFF2E3F3C)
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+    primary = FitTealPrimary,
     onPrimary = Color.White,
+    primaryContainer = FitTealContainer,
+    onPrimaryContainer = FitTealOnContainer,
+    secondary = FitTealDark,
     onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    background = FitBackground,
+    onBackground = FitTextPrimary,
+    surface = FitSurface,
+    onSurface = FitTextPrimary,
+    surfaceVariant = FitSurfaceVariant,
+    onSurfaceVariant = FitTextSecondary,
+    error = FitError,
+    onError = Color.White,
+    errorContainer = FitErrorContainer,
+    onErrorContainer = Color(0xFF7F1D1D),
+    outline = FitOutline
 )
 
 @Composable
 fun FitLifeMobileTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // Dimatikan agar warna brand FitLife Teal selalu tampil konsisten
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {

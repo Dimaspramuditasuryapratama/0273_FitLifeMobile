@@ -28,7 +28,8 @@ class AuthViewModel(
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
 
     fun login(email: String, password: String) {
-        val emailErr = InputValidators.validateEmail(email)
+        val cleanEmail = email.trim()
+        val emailErr = InputValidators.validateEmail(cleanEmail)
         val passErr = InputValidators.validatePassword(password)
 
         if (emailErr != null || passErr != null) {
@@ -51,7 +52,7 @@ class AuthViewModel(
                     passwordError = null
                 )
             }
-            val result = authRepository.login(email, password)
+            val result = authRepository.login(cleanEmail, password)
             result.onSuccess {
                 _uiState.update { it.copy(isLoading = false, isSuccess = true) }
             }.onFailure { err ->
@@ -61,8 +62,11 @@ class AuthViewModel(
     }
 
     fun register(name: String, email: String, password: String) {
-        val nameErr = InputValidators.validateName(name)
-        val emailErr = InputValidators.validateEmail(email)
+        val cleanName = name.trim()
+        val cleanEmail = email.trim()
+
+        val nameErr = InputValidators.validateName(cleanName)
+        val emailErr = InputValidators.validateEmail(cleanEmail)
         val passErr = InputValidators.validatePassword(password)
 
         if (nameErr != null || emailErr != null || passErr != null) {
@@ -87,7 +91,7 @@ class AuthViewModel(
                     passwordError = null
                 )
             }
-            val result = authRepository.register(name, email, password)
+            val result = authRepository.register(cleanName, cleanEmail, password)
             result.onSuccess {
                 _uiState.update { it.copy(isLoading = false, isSuccess = true) }
             }.onFailure { err ->

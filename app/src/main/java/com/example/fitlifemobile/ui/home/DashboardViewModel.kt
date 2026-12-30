@@ -7,6 +7,7 @@ import com.example.fitlifemobile.data.model.DashboardSummary
 import com.example.fitlifemobile.data.repository.FoodRepository
 import com.example.fitlifemobile.data.repository.ProfileRepository
 import com.example.fitlifemobile.data.repository.WeightRepository
+import com.example.fitlifemobile.domain.FitLifeCalculator
 import com.example.fitlifemobile.ui.food.todayDateString
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -40,15 +41,25 @@ class DashboardViewModel(
             val foods = foodRepository.getFoodLogs(todayDateString()).getOrDefault(emptyList())
             val weights = weightRepository.getWeightLogs().getOrDefault(emptyList())
 
+            val latestWeight = weights.maxByOrNull { w -> w.logDate }?.weightKg ?: profile?.weightKg
+            val heightCm = profile?.heightCm
+
+            // Gunakan IMT dari API jika tersedia; jika null, hitung otomatis dari berat & tinggi
+            val fallbackBmi = if (latestWeight != null && heightCm != null && heightCm > 0) {
+                FitLifeCalculator.calculateBmi(weightKg = latestWeight, heightCm = heightCm)
+            } else {
+                null
+            }
+
             _uiState.update {
                 it.copy(
                     isLoading = false,
                     summary = DashboardSummary(
                         targetCalories = profile?.targetCalories ?: 2000,
                         consumedCalories = foods.sumOf { f -> f.calories },
-                        latestWeightKg = weights.maxByOrNull { w -> w.logDate }?.weightKg ?: profile?.weightKg,
-                        bmi = profile?.bmi,
-                        bmiCategory = profile?.bmiCategory
+                        latestWeightKg = latestWeight,
+                        bmi = profile?.bmi ?: fallbackBmi?.bmi,
+                        bmiCategory = profile?.bmiCategory ?: fallbackBmi?.category
                     )
                 )
             }

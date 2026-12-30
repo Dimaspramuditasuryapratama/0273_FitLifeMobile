@@ -16,6 +16,7 @@ data class ProgressUiState(
     val isLoading: Boolean = false,
     val logs: List<WeightLogDto> = emptyList(),
     val latestWeight: Double? = null,
+    val weightDelta: Double? = null,
     val errorMessage: String? = null
 )
 
@@ -36,11 +37,16 @@ class ProgressViewModel(
             weightRepository.getWeightLogs()
                 .onSuccess { items ->
                     val sorted = items.sortedBy { it.logDate }
+                    val latest = sorted.lastOrNull()?.weightKg
+                    val previous = if (sorted.size >= 2) sorted[sorted.size - 2].weightKg else null
+                    val delta = if (latest != null && previous != null) latest - previous else null
+
                     _uiState.update {
                         it.copy(
                             isLoading = false,
                             logs = sorted,
-                            latestWeight = sorted.lastOrNull()?.weightKg
+                            latestWeight = latest,
+                            weightDelta = delta
                         )
                     }
                 }

@@ -64,34 +64,45 @@ class FoodViewModel(
         }
     }
 
-    fun addFood(name: String, calories: Int, mealType: MealType) {
+    fun addFood(
+        name: String,
+        calories: Int,
+        mealType: MealType,
+        logDate: String = _uiState.value.selectedDate
+    ) {
         val request = FoodLogRequest(
             foodName = name.trim(),
             calories = calories,
             mealType = mealType.value,
-            logDate = _uiState.value.selectedDate
+            logDate = logDate
         )
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
             foodRepository.addFoodLog(request)
-                .onSuccess { loadFoodLogs() }
+                .onSuccess { loadFoodLogs(logDate) }
                 .onFailure { err ->
                     _uiState.update { it.copy(isLoading = false, errorMessage = err.message) }
                 }
         }
     }
 
-    fun updateFood(id: Int, name: String, calories: Int, mealType: MealType) {
+    fun updateFood(
+        id: Int,
+        name: String,
+        calories: Int,
+        mealType: MealType,
+        logDate: String = _uiState.value.selectedDate
+    ) {
         val request = FoodLogRequest(
             foodName = name.trim(),
             calories = calories,
             mealType = mealType.value,
-            logDate = _uiState.value.selectedDate
+            logDate = logDate
         )
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
             foodRepository.updateFoodLog(id, request)
-                .onSuccess { loadFoodLogs() }
+                .onSuccess { loadFoodLogs(logDate) }
                 .onFailure { err ->
                     _uiState.update { it.copy(isLoading = false, errorMessage = err.message) }
                 }
