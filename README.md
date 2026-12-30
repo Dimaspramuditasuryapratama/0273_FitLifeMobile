@@ -39,9 +39,6 @@ com.example.fitlifemobile/
 ```
 
 ## 4. Progress Mingguan (Weekly Progress)
-Berikut adalah linimasa pengembangan proyek FitLife Mobile yang direkonstruksi secara riil berdasarkan riwayat git commit:
-
-🗓️ ## 4. Progress Mingguan (Weekly Progress)
 
 Berikut adalah linimasa pengembangan proyek FitLife Mobile yang direkonstruksi secara riil berdasarkan riwayat git commit:
 
@@ -56,7 +53,7 @@ Berikut adalah linimasa pengembangan proyek FitLife Mobile yang direkonstruksi s
 - **Model Data & Kontrak API** (`e08cceb`, `921c820`): Pembuatan DTO request dan response (`ApiResponse`, `RegisterRequest`, `LoginRequest`, `UserDto`, `AuthData`) sesuai format baku SRS, serta pendefinisian endpoint autentikasi (`auth/register`, `auth/login`, `auth/me`) pada `ApiService`.
 - **Konfigurasi HTTP Client** (`a5a7008`): Pembuatan `RetrofitClient` dengan `OkHttpClient`, interceptor otomatis header `Authorization: Bearer <token>`, logging interceptor untuk debug, dan batas waktu koneksi 15 detik.
 
-### 🗓️ Minggu 3 (21 Desember 2026 - 29 Desember 2026)
+### 🗓️ Minggu 3 (21 Desember 2026 - 30 Desember 2026)
 
 - **Domain & Validasi (21–22 Des)** (`49f4dce`, `41f22f6`, `74d852a`): Implementasi `FitLifeCalculator.kt` (perhitungan IMT, BMR Mifflin-St Jeor, TDEE, dan target kalori), `InputValidators.kt` (validasi form autentikasi & profil), serta unit test `FitLifeCalculatorTest.kt`.
 - **Autentikasi — Login & Daftar (22 Des)** (`9ddb45a`, `2574ea6`, `d337842`, `998f7c6`): Implementasi `AuthRepository.kt` (login, register, manajemen sesi), `AuthViewModel.kt` + `AuthViewModelFactory`, serta antarmuka `LoginScreen.kt` dan `RegisterScreen.kt` lengkap dengan validasi form, toggle tampil/sembunyi kata sandi, dan *loading state*.
@@ -66,7 +63,8 @@ Berikut adalah linimasa pengembangan proyek FitLife Mobile yang direkonstruksi s
 - **Berat Badan & Grafik (26–27 Des)** (`fee0f70`, `1d9bff5`, `afbdf6d`, `bb21658`, `a13b142`, `d48ef5f`): Penambahan `WeightModels.kt`, endpoint `weight-logs` di `ApiService.kt`, `WeightRepository.kt`, `ProgressViewModel.kt` + factory, komponen grafik garis Compose `Canvas` (`WeightChart.kt`), serta antarmuka `ProgressScreen.kt` lengkap dengan dialog catat berat badan.
 - **Beranda & Navigasi Utama (27 Des)** (`6812313`, `87a5148`, `316a5af`, `46bc708`): Penambahan `DashboardModels.kt`, `DashboardViewModel.kt` + factory (agregasi profil, kalori harian, dan berat terakhir), antarmuka `HomeScreen.kt` dengan *progress bar* kalori, serta `FitLifeNavGraph.kt` dengan *bottom navigation bar*.
 - **Pengaturan & Preferensi (28 Des)** (`fe7fcee`, `814e95a`, `51fa47c`, `043ad90`): Penambahan `ThemeManager.kt` berbasis `DataStore` untuk preferensi mode gelap, `SettingsViewModel.kt` + factory, antarmuka `SettingsScreen.kt` (switch mode gelap & dialog konfirmasi keluar), serta integrasi tab ke-5 **Pengaturan** ke `FitLifeNavGraph.kt`.
-- **Finalisasi & Lokalisasi (29 Des)** (`e501a7b`): Penyesuaian label navigasi dan string aplikasi ke Bahasa Indonesia pada `res/values/strings.xml` serta pembaruan akhir dokumentasi `README.md`.
+- **Finalisasi & Lokalisasi (29 Des)** (`e501a7b`): Penyesuaian label navigasi dan string aplikasi ke Bahasa Indonesia pada `res/values/strings.xml` serta pembaruan dokumentasi `README.md`.
+- **Polish UI/UX, DatePicker Progres & Auto-Refresh (30 Des)**: Penerapan palet tema **Teal/Emerald (`#0F766E`)** pada `Color.kt`/`Theme.kt` (dengan `dynamicColor = false`), pembaruan visual seluruh layar (`Login`, `Register`, `Home`, `Food`, `Calculator`, `Settings`), penambahan `DatePicker` pada dialog catat berat badan di `ProgressScreen.kt`, sanitasi `trim()` di `AuthViewModel.kt`, serta auto-refresh data (`LaunchedEffect`) saat berpindah tab dan setelah login.
 
 ## 5. Cara Menjalankan Proyek
 
